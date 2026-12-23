@@ -13,7 +13,7 @@
 - **Auth:** WorkOS
 - **AI models:** none
 - **Started:** 2026-12-23T20:23:07Z
-- **Last updated:** 2026-12-23T23:15:02Z
+- **Last updated:** 2026-12-23T23:55:43Z
 
 ## Partner evidence
 
@@ -38,3 +38,9 @@ Moved the iMessage agent into Convex and connected it to the household memory. P
 
 ### 2026-12-23 - 313c3af, 4b559bf, working tree
 Published the app. The repo is public on GitHub, and a GitHub Actions workflow runs the tests, builds the web app against the production Convex deployment and publishes it to GitHub Pages (`.github/workflows/pages.yml`, `vite.config.ts`). The backend is deployed to Convex production with its own WorkOS client setting, sign-in redirect and allowed origin, and its own Photon webhook, signing secret and sender allowlist. Unsigned and forged webhook deliveries to production are rejected. The development webhook is switched off, so each text gets one reply. Production holds only the made-up demo household. Convex features: environment variables, HTTP actions, components.
+
+### 2026-12-23 - af6e2cd, submission
+- Added a CloudLab Works share-preview image (`public/og-clw.png`, 1200x630) and favicon; live page serves the og/twitter tags and the image returns 200.
+- Gallery card image made (1600x900 PNG, kept out of the repo).
+- Production household joined by the builder as the adult, phone linked for texting.
+- Submitted to Build Break week 2; status: in review. No demo video.
