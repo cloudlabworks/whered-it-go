@@ -3,17 +3,17 @@
 - **Project:** Where'd It Go
 - **Event:** Build Break
 - **What it does:** A shared household memory for where things are and who borrowed them, where questions may guess but changes only apply to a clear match or after a person confirms.
-- **Live app:** not deployed
-- **Repo:** none
-- **Frontend:** not deployed
-- **Convex deployment:** not deployed
+- **Live app:** https://cloudlabworks.github.io/whered-it-go/
+- **Repo:** https://github.com/cloudlabworks/whered-it-go
+- **Frontend:** GitHub Pages, built by GitHub Actions (`.github/workflows/pages.yml`)
+- **Convex deployment:** https://precise-quail-785.convex.cloud
 - **Components:** `@photon-ai/convex` (Photon iMessage webhook, inbound queue and outbox)
 - **Partner stack:** convex, workos, photon
 - **Convex features:** schema, tables, indexes, queries, mutations, actions, internal functions, HTTP actions, components, realtime queries, auth, environment variables
 - **Auth:** WorkOS
 - **AI models:** none
 - **Started:** 2026-12-23T20:23:07Z
-- **Last updated:** 2026-12-23T23:02:24Z
+- **Last updated:** 2026-12-23T23:15:02Z
 
 ## Partner evidence
 
@@ -35,3 +35,6 @@ Added household sign-in with WorkOS AuthKit. The client wraps Convex in `ConvexP
 Added an iMessage agent on Photon 2.0. It listens on Photon's event stream with `@photon-ai/api` and `socket.io-client`, and a filter drops every event before its text is read unless it comes from an allowed person, in a direct chat, to this agent's line. Agent senders are refused so it cannot answer itself, and logs mask phone numbers. The stream cursor is saved only after a message is handled. A real test message from a phone got a reply that Photon reported delivered. For now the reply echoes the text; answering from the household memory comes next. 6 filter tests pass, 21 in total (`agent/imessage.ts`, `agent/filter.ts`, `agent/filter.test.ts`, `package.json`).
 
 Moved the iMessage agent into Convex and connected it to the household memory. Photon's official Convex component (`@photon-ai/convex`) now receives Photon's signed webhooks on a Convex HTTP route, rejects unsigned or forged deliveries, stores each message, and calls an internal action once per turn. That action runs the same sender filter before reading any text, then an internal mutation answers as the household member whose phone number is linked. Texts call the same core functions as the web app, so a question gets the saved place and its age, and a clear change applies and is journaled under that member's name. An unclear change gets a numbered list and waits for a reply of 1-9 or "no". "undo" and "overdue" work by text too, and kids never hear about surprise items. A number that is not linked learns nothing about the house. A question such as "what is in the garage" never parses as a change. Members link their own number in the web app. The Node event-stream worker is retired, so each message gets one reply. A real text asking where the passport was got an answer from the dev deployment. 32 tests pass, including the parser, the filter and the text path (`convex/convex.config.ts`, `convex/photon.ts`, `convex/http.ts`, `convex/agent.ts`, `convex/textAgent.ts`, `convex/textAgent.test.ts`, `convex/lib/textCommand.ts`, `convex/lib/photonFilter.ts`, `convex/members.ts`, `convex/memory.ts`, `convex/schema.ts`, `src/App.tsx`). Convex features: components, HTTP actions, actions, internal functions, indexes, environment variables.
+
+### 2026-12-23 - 313c3af, 4b559bf, working tree
+Published the app. The repo is public on GitHub, and a GitHub Actions workflow runs the tests, builds the web app against the production Convex deployment and publishes it to GitHub Pages (`.github/workflows/pages.yml`, `vite.config.ts`). The backend is deployed to Convex production with its own WorkOS client setting, sign-in redirect and allowed origin, and its own Photon webhook, signing secret and sender allowlist. Unsigned and forged webhook deliveries to production are rejected. The development webhook is switched off, so each text gets one reply. Production holds only the made-up demo household. Convex features: environment variables, HTTP actions, components.

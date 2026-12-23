@@ -13,7 +13,7 @@
 | 2 | Web UI: ask, save, live proposal cards, history | typecheck + manual run against dev deployment | built; browser click-through pending |
 | 3 | WorkOS AuthKit: household sign-in, adult vs kid role, surprise items hidden from kids | sign-in works; a kid account cannot read surprise items (test) | done 2026-12-23: real sign-in on dev created 1 adult member from a WorkOS token; 4 tests. Prod redirect/CORS still needed at deploy (unit 5) |
 | 4 | Photon iMessage: text the memory | a test message round trip on a test number | done 2026-12-23: real iMessage answered from Convex memory via `@photon-ai/convex` webhook on dev; Node worker retired; 17 tests. Prod needs its own Photon webhook, secrets and allowlist (unit 5) |
-| 5 | Deploy: Convex prod + static hosting, public GitHub repo under cloudlabworks | live URL loads; `hackathon.md` check passes | needs Alex: push + submit |
+| 5 | Deploy: Convex prod + static hosting, public GitHub repo under cloudlabworks | live URL loads; `hackathon.md` check passes | done 2026-12-23: public repo, Pages live (200), Convex prod + WorkOS redirect/CORS + Photon prod webhook; dev webhook off. Left: Alex signs in on live site, links phone, submits |
 
 ## Rules the code must keep
 
